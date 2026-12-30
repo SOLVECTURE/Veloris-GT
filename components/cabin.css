@@ -1,0 +1,32 @@
+.cabin { position: relative; }
+.cabin > .photo { height: 100%; }
+.marker { position: absolute; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; }
+.marker i { position: relative; width: 34px; height: 34px; background: var(--ivory); border-radius: 50%; outline: 1px solid var(--ivory); outline-offset: 4px; transition: transform .22s var(--ease); }
+.marker i::before, .marker:not(.minus) i::after { content: ""; height: 1.6px; width: 14px; background: var(--ink); position: absolute; top: calc(50% - .8px); left: 10px; }
+.marker i::after { transform: rotate(90deg); }
+.marker:is(:hover,[aria-expanded=true]) i { transform: scale(1.06); }
+.cabin > .marker { transform: translate(-50%,-50%); }
+.mark-0 { left: 27%; top: 45%; }
+.mark-1 { left: 50%; top: 64%; }
+.mark-2 { left: 76%; top: 42%; }
+.detail[open] { animation: fadeIn .22s var(--ease); }
+@keyframes fadeIn { from { opacity:0; } }
+.detail-layout { min-height: max(840px,100svh); display:grid; grid-template-columns: 60.416667% 1fr; }
+.detail-text { padding: max(213px,23vh) var(--gutter) 56px; display:flex; flex-direction:column; align-items:flex-start; }
+.detail-text h2 { font-size: 3.875rem; margin-top: 33px; }
+.detail-text p:last-of-type { margin: 43px 0; font-size: 1.125rem; line-height: 27px; max-width: 42ch; }
+.detail-text .action { margin-top:auto; }
+.minus { top:36px; right:var(--gutter); }
+.detail.view-0 .photo, .detail.view-2 .photo { --focus: 23% 52%; }
+.detail.view-2 .photo { --focus: 82% 52%; }
+.view-1 .photo { --focus: 59% center; }
+.view-0 img, .view-2 img { transform: scale(1.25); transform-origin: var(--focus); }
+@media(max-width:1199px){
+  .detail-layout { min-height: max(844px,100svh); grid-template-columns: 1fr; grid-template-rows: clamp(400px,64vw,560px) 1fr; }
+  .detail-text { padding-block: 53px 56px; }
+  .detail-text h2 { font-size: 2.6875rem; }
+  .detail-text p:last-of-type { margin-top:33px; font-size:1rem; line-height:24px; }
+}
+
+.detail.view-0 .photo { --focus:50% 40%; }
+.detail.view-1 .photo { --focus:40% 50%; }

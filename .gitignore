@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+.sites-runtime/
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.env*
+
+.openai/
+.tree.txt
+AGENTS.md
+.build-tmp/
